@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3011315428560860888}
   - component: {fileID: 8429157841662980881}
   - component: {fileID: 5120428689559517132}
+  - component: {fileID: -5232260541399166166}
   m_Layer: 0
   m_Name: Mole_Beaten
   m_TagString: Untagged
@@ -114,3 +115,17 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-5232260541399166166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2334503529247633539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f14f616a2529151448a10aa62d6600e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeatenMole
+  gameController: {fileID: 0}
+  id: 0
