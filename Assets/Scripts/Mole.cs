@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class Mole : MonoBehaviour
@@ -8,9 +9,12 @@ public class Mole : MonoBehaviour
     public int id;
     public GameController gameController;
     private bool isHit = false;
+    public TextMeshProUGUI scoreText;
+    public static int score = 0;
 
     private void Awake()
     {
+        scoreText = GameObject.Find("ScoreText").GetComponent<TextMeshProUGUI>();
         gameController = FindFirstObjectByType<GameController>();
         animator = GetComponent<Animator>();
     }
@@ -29,7 +33,7 @@ public class Mole : MonoBehaviour
 
     private IEnumerator AutoDisappear()
     {
-        yield return new WaitForSeconds(2.75f);
+        yield return new WaitForSeconds(1.75f);
         var state = animator.GetCurrentAnimatorStateInfo(0);
         Disappear();
         yield return new WaitForSeconds(0.833f);
@@ -42,16 +46,14 @@ public class Mole : MonoBehaviour
     {
         if (isHit)
             return;
-
         isHit = true;
-
+        score++;
+        scoreText.text = "Score:"+score;
         GameObject beaten = Instantiate(beatenMole, transform.position, Quaternion.identity);
 
         BeatenMole beatenScript = beaten.GetComponent<BeatenMole>();
         beatenScript.gameController = gameController;
         beatenScript.id = id;
-
         Destroy(gameObject);
-        Debug.Log("OnMouseDown");
     }
 }

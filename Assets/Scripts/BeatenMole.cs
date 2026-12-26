@@ -7,7 +7,6 @@ public class BeatenMole : MonoBehaviour
 
     private void Start()
     {
-        Destroy(gameObject, 1f);
         Invoke(nameof(ReleaseHole), 1f);
     }
 
@@ -15,5 +14,6 @@ public class BeatenMole : MonoBehaviour
     {
         gameController.holes[id].mole = null;
         gameController.holes[id].isAppear = false;
+        Destroy(gameObject);
     }
 }

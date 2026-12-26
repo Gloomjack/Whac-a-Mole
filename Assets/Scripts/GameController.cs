@@ -11,6 +11,11 @@ public class GameController:MonoBehaviour
         public GameObject mole;
     }
 
+    public float appearFrequencey = 0.5f;
+    private bool canIncreaseMole = true;
+
+    public Timer timer;
+
     //Array not initialized yet.
     public Hole[] holes;
 
@@ -21,8 +26,28 @@ public class GameController:MonoBehaviour
     void Start()
     {
         InitMap();
-        InvokeRepeating("MoleAppear", 0f, 0.5f);
+        MoleAppearFrequency(appearFrequencey);
+
+        //InvokeRepeating("MoleAppear", 0f, 0.5f);
+
+        timer.CountDown(true);
     }
+
+    private void Update()
+    {
+        CleanHoleState();
+        if (timer.time < 15 && canIncreaseMole == true)
+        {
+            appearFrequencey -= 0.25f;
+            MoleAppearFrequency(appearFrequencey);
+            canIncreaseMole=false;
+        }
+        if (timer.time < 0)
+        {
+            GameOver();
+        }
+    }
+
 
     private void InitMap()
     {
@@ -81,5 +106,17 @@ public class GameController:MonoBehaviour
                 }
             }
         }
+    }
+
+    public void GameOver()
+    {
+        timer.CountDown(false);
+        CancelInvoke();
+    }
+
+    private void MoleAppearFrequency(float appearFrequency)
+    {
+        CancelInvoke();
+        InvokeRepeating("MoleAppear",0,appearFrequency);
     }
 }
